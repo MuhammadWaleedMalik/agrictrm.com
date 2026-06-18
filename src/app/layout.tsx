@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import { AuthProvider } from "@/context/AuthContext";
+import { Toaster } from "react-hot-toast";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "AgriCTRM | Modern Commodity Trade & Risk Management Software",
+  description: "Simplify and automate agricultural commodity trading and risk management. Capture contracts, manage logistics, audit P&L, and control market risk in real-time.",
+  keywords: ["CTRM", "commodity trading software", "agrictrum", "agiboo clone", "agricultural software", "risk management", "cocoa trading", "coffee trading", "sugar trading", "grain trading"],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${inter.variable} h-full antialiased`}
+    >
+      <head>
+        <link 
+          rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
+          crossOrigin="anonymous" 
+          referrerPolicy="no-referrer" 
+        />
+      </head>
+      <body className="min-h-full flex flex-col font-sans bg-white text-slate-900 custom-scrollbar">
+        <AuthProvider>
+          <Toaster 
+            position="top-right"
+            toastOptions={{
+              style: {
+                background: "#1E293B",
+                color: "#FFFFFF",
+                borderRadius: "8px",
+              },
+            }}
+          />
+          <Header />
+          <main className="flex-1 flex flex-col">
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}
+

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* AgriCTRM Brand Colors */
+  --color-brand-orange: #FF9500;
+  --color-brand-orange-hover: #E08500;
+  --color-brand-slate: #232A31;
+  --color-brand-charcoal: #1A1C1E;
+  --color-brand-gray: #7F8C8D;
+  --color-brand-light-gray: #F8F9FA;
+  
+  /* Additional UI gradients and accents */
+  --color-accent-teal: #0D9488;
+  --color-accent-emerald: #10B981;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --font-inter: "Inter", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+}
+
+/* Premium custom transition utility */
+.transition-custom {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glassmorphism utility classes */
+.glass-header {
+  background: rgba(35, 42, 49, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom modern scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #FF9500;
+}
+
+/* Pulse indicator for live metrics */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .6; transform: scale(1.1); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
