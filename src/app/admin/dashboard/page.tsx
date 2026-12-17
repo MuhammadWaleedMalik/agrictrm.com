@@ -377,7 +377,7 @@ export default function AdminDashboard() {
                       required
                       value={settings.contactPhone}
                       onChange={(e) => setSettings({ ...settings, contactPhone: e.target.value })}
-                      placeholder="e.g. +31 20 123 4567"
+                      placeholder="e.g. 12345678"
                       className="w-full bg-slate-950 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF9500] transition-colors placeholder-slate-700"
                     />
                   </div>

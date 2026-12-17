@@ -4,11 +4,11 @@ const SettingsSchema = new mongoose.Schema(
   {
     contactEmail: {
       type: String,
-      default: "info@agrictrm.com",
+      default: "contact@agrictrm.invalid",
     },
     contactPhone: {
       type: String,
-      default: "+31 20 123 4567",
+      default: "12345678",
     },
     contactAddress: {
       type: String,

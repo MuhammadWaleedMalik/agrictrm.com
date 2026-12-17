@@ -39,6 +39,8 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-white text-slate-900 custom-scrollbar">
+        <div data-domain-logo={true} style={{padding:"8px clamp(12px, 4vw, 56px)",borderBottom:"1px solid #d9dde3",background:"#fbfcfd",color:"#161d25"}}><a href="/" aria-label="agrictrm.com home" style={{display:"inline-flex",alignItems:"center",gap:8,color:"inherit",fontWeight:700,textDecoration:"none"}}><img src="/agrictrm.png" alt="" width="32" height="32" style={{objectFit:"contain"}} />agrictrm.com</a></div>
+        
         <AuthProvider>
           <Toaster 
             position="top-right"

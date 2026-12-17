@@ -28,8 +28,8 @@ export async function GET() {
     if (!settings) {
       // Seed default settings
       settings = await Settings.create({
-        contactEmail: "info@agrictrm.com",
-        contactPhone: "+31 20 123 4567",
+        contactEmail: "contact@agrictrm.invalid",
+        contactPhone: "12345678",
         contactAddress: "Keizersgracht 421, 1016 EK Amsterdam, The Netherlands",
       });
     }
