@@ -138,7 +138,7 @@ export default function ContactPage() {
                       <input
                         required
                         name="email"
-                        placeholder="e.g. jansen@coop.com"
+                        placeholder="e.g. contact@agrictrm.invalid"
                         className="w-full bg-slate-50 border border-slate-200 rounded px-4 py-2.5 text-[13.5px] focus:outline-none focus:border-[#FF9500] focus:bg-white transition-custom"
                         type="email"
                         value={formData.email}
