@@ -21,10 +21,10 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { packageName, cardName, cardNumber, cardExpiry, cardCvc } = body;
+    const { packageName } = body;
 
-    if (!packageName || !cardName || !cardNumber || !cardExpiry || !cardCvc) {
-      return NextResponse.json({ error: "Missing required checkout fields" }, { status: 400 });
+    if (typeof packageName !== "string" || !packageName) {
+      return NextResponse.json({ error: "Choose a valid package" }, { status: 400 });
     }
 
     if (!["basic", "standard", "premium"].includes(packageName.toLowerCase())) {
@@ -42,15 +42,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Administrators cannot purchase user packages" }, { status: 403 });
     }
 
-    // Save package and card credentials in backend (simple simulation, stored securely in db)
     user.package = packageName.toLowerCase();
     user.packageStatus = "active";
-    user.cardDetails = {
-      cardName,
-      cardNumber,
-      cardExpiry,
-      cardCvc,
-    };
+    
 
     await user.save();
 

@@ -12,10 +12,10 @@ function CheckoutContent() {
   const plan = searchParams.get("plan") || "basic";
   const { user, refreshUser, loading } = useAuth();
 
-  const [cardName, setCardName] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvc, setCardCvc] = useState("");
+  
+  
+  
+  
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -51,13 +51,7 @@ function CheckoutContent() {
 
   const selectedPlan = planDetails[plan.toLowerCase()] || planDetails.basic;
 
-  const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, "");
-    if (value.length > 16) value = value.slice(0, 16);
-    // Format card number as xxxx xxxx xxxx xxxx
-    const matches = value.match(/\d{1,4}/g);
-    setCardNumber(matches ? matches.join(" ") : value);
-  };
+  
 
   const handleExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value.replace(/\D/g, "");
@@ -78,23 +72,17 @@ function CheckoutContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cardName.trim()) return toast.error("Cardholder name is required");
-    if (cardNumber.replace(/\s/g, "").length !== 16) return toast.error("Please enter a valid 16-digit card number");
-    if (cardExpiry.length !== 5) return toast.error("Please enter expiry in MM/YY format");
-    if (cardCvc.length < 3) return toast.error("Please enter a valid CVC");
+    
+    
+    
+    
 
     setSubmitting(true);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          packageName: selectedPlan.name,
-          cardName,
-          cardNumber: cardNumber.replace(/\s/g, ""), // strip spaces for backend saving
-          cardExpiry,
-          cardCvc,
-        }),
+        body: JSON.stringify({ packageName: selectedPlan.name }),
       });
 
       const data = await res.json();
@@ -139,99 +127,16 @@ function CheckoutContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Checkout Card Form (7 Cols) */}
           <div className="lg:col-span-7 bg-slate-900 border border-white/5 p-6 sm:p-10 rounded-2xl shadow-xl space-y-6">
-            <h2 className="text-xl font-bold text-white border-b border-white/5 pb-4">Payment Information</h2>
+            <h2 className="text-xl font-bold text-white border-b border-white/5 pb-4">Demo checkout</h2>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Cardholder Name */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Cardholder Name
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-505">
-                    <i className="fas fa-user text-sm" />
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={cardName}
-                    onChange={(e) => setCardName(e.target.value)}
-                    placeholder="John Doe"
-                    className="w-full bg-slate-950 border border-white/10 rounded-lg pl-10 pr-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF9500] transition-colors placeholder-slate-600"
-                  />
-                </div>
-              </div>
-
-              {/* Card Number */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Card Number
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
-                    <i className="fas fa-credit-card text-sm" />
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={cardNumber}
-                    onChange={handleCardNumberChange}
-                    placeholder="4111 2222 3333 4444"
-                    className="w-full bg-slate-950 border border-white/10 rounded-lg pl-10 pr-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF9500] transition-colors placeholder-slate-600"
-                  />
-                </div>
-              </div>
-
-              {/* Expiry and CVC */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                    Expiry Date
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={cardExpiry}
-                    onChange={handleExpiryChange}
-                    placeholder="MM/YY"
-                    className="w-full bg-slate-950 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF9500] transition-colors placeholder-slate-600 text-center"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                    CVC / CVV
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    value={cardCvc}
-                    onChange={handleCvcChange}
-                    placeholder="•••"
-                    className="w-full bg-slate-950 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF9500] transition-colors placeholder-slate-600 text-center"
-                  />
-                </div>
-              </div>
-
-              {/* Terms Warning */}
-              <p className="text-slate-500 text-xs leading-relaxed">
-                By clicking pay, you authorize AgriCTRM to simulate card charge actions. This is a testing workspace and no real currencies are exchanged. Credentials are saved locally on the backend.
-              </p>
-
-              <button
+                <p role="note">Demo checkout. No payment will be charged.</p>
+                <button
                 type="submit"
                 disabled={submitting}
                 className="w-full flex justify-center py-4 px-4 border border-transparent rounded-lg text-sm font-extrabold uppercase tracking-wider text-white bg-[#FF9500] hover:bg-[#E08500] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors shadow-lg shadow-orange-500/20 active:scale-98 cursor-pointer disabled:opacity-55"
-              >
-                {submitting ? (
-                  <span className="flex items-center gap-2">
-                    <i className="fas fa-spinner fa-spin"></i> Processing payment...
-                  </span>
-                ) : (
-                  `Pay $${selectedPlan.price} USD`
-                )}
-              </button>
-            </form>
+              >Confirm demo checkout</button>
+              </form>
           </div>
 
           {/* Order Summary (5 Cols) */}
