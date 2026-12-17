@@ -71,7 +71,7 @@ export default function ContactPage() {
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-bold text-slate-900 text-[15px]">Corporate Sales</h4>
-                    <a href="mailto:sales@agrictrm.com" className="text-[14px] text-slate-500 hover:text-[#FF9500] transition-custom">sales@agrictrm.com</a>
+                    <a href="mailto:agrictrm@info.com" className="text-[14px] text-slate-500 hover:text-[#FF9500] transition-custom">agrictrm@info.com</a>
                     <p className="text-[12px] text-slate-400">Request price lists or contract scoping audits.</p>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ export default function ContactPage() {
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-bold text-slate-900 text-[15px]">Support Desk</h4>
-                    <a href="tel:+31201234567" className="text-[14px] text-slate-500 hover:text-teal-600 transition-custom">+31 20 123 4567</a>
+                    <a href="tel:12345678" className="text-[14px] text-slate-500 hover:text-teal-600 transition-custom">12345678</a>
                     <p className="text-[12px] text-slate-400">24/7 SLA active hotline support line.</p>
                   </div>
                 </div>

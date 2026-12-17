@@ -12,7 +12,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AgriCTRM | Modern Commodity Trade & Risk Management Software",
+  icons: {"icon":"/agrictrm.png"},
+
+  title: "agrictrm",
   description: "Simplify and automate agricultural commodity trading and risk management. Capture contracts, manage logistics, audit P&L, and control market risk in real-time.",
   keywords: ["CTRM", "commodity trading software", "agrictrum", "agiboo clone", "agricultural software", "risk management", "cocoa trading", "coffee trading", "sugar trading", "grain trading"],
 };

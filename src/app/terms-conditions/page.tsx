@@ -86,7 +86,7 @@ export default function TermsConditionsPage() {
                     Require custom corporate licensing, enterprise SLAs, or custom legal revisions?
                   </p>
                   <a 
-                    href="mailto:legal@agrictrm.com" 
+                    href="mailto:agrictrm@info.com" 
                     className="inline-block w-full text-center bg-[#FF9500] hover:bg-[#E08500] text-white text-xs font-bold py-2.5 rounded-lg transition-colors"
                   >
                     Email Legal Desk
