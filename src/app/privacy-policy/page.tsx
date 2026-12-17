@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
                     Have questions about our data encryption standards or GDPR audits?
                   </p>
                   <a 
-                    href="mailto:agrictrm@info.com" 
+                    href="mailto:contact@agrictrm.invalid" 
                     className="inline-block w-full text-center bg-[#FF9500] hover:bg-[#E08500] text-white text-xs font-bold py-2.5 rounded-lg transition-colors"
                   >
                     Contact DPO Desk
@@ -234,11 +234,11 @@ export default function PrivacyPolicyPage() {
                       <p className="text-xs text-slate-500 mt-0.5">Keizersgracht 421, 1016 EK Amsterdam, NL</p>
                     </div>
                     <a 
-                      href="mailto:agrictrm@info.com" 
+                      href="mailto:contact@agrictrm.invalid" 
                       className="inline-flex items-center gap-2 bg-[#FF9500] hover:bg-[#E08500] text-white text-xs font-extrabold px-4 py-2.5 rounded-lg transition-colors shadow-sm cursor-pointer"
                     >
                       <i className="fas fa-paper-plane"></i>
-                      agrictrm@info.com
+                      contact@agrictrm.invalid
                     </a>
                   </div>
                 </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Footer() {
   const [settings, setSettings] = useState({
-    contactEmail: "agrictrm@info.com",
+    contactEmail: "contact@agrictrm.invalid",
     contactPhone: "12345678",
     contactAddress: "Keizersgracht 421,\n1016 EK Amsterdam,\nThe Netherlands",
   });
@@ -16,7 +16,7 @@ export default function Footer() {
       .then((data) => {
         if (data.success && data.settings) {
           setSettings({
-            contactEmail: data.settings.contactEmail || "agrictrm@info.com",
+            contactEmail: data.settings.contactEmail || "contact@agrictrm.invalid",
             contactPhone: data.settings.contactPhone || "12345678",
             contactAddress: data.settings.contactAddress || "Keizersgracht 421,\n1016 EK Amsterdam,\nThe Netherlands",
           });

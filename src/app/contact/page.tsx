@@ -71,7 +71,7 @@ export default function ContactPage() {
                   </div>
                   <div className="space-y-1">
                     <h4 className="font-bold text-slate-900 text-[15px]">Corporate Sales</h4>
-                    <a href="mailto:agrictrm@info.com" className="text-[14px] text-slate-500 hover:text-[#FF9500] transition-custom">agrictrm@info.com</a>
+                    <a href="mailto:contact@agrictrm.invalid" className="text-[14px] text-slate-500 hover:text-[#FF9500] transition-custom">contact@agrictrm.invalid</a>
                     <p className="text-[12px] text-slate-400">Request price lists or contract scoping audits.</p>
                   </div>
                 </div>
